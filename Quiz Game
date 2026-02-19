@@ -1,0 +1,275 @@
+import time
+import random
+import threading
+from PIL import Image, ImageDraw, ImageFont
+
+def timed_input(prompt, time_limit):
+    user_input = [None]
+
+    def get_input():
+        user_input[0] = input(prompt)
+
+    thread = threading.Thread(target=get_input)
+    thread.daemon = True
+    thread.start()
+    thread.join(time_limit)
+
+    if thread.is_alive():
+        return None   # Time expired
+    return user_input[0]
+
+time_limit=15
+#----------------------------------------PYTHON----------------------------------------------------------
+questions_python=("1.Which data type is used to store text in Python?",
+                  "2.What will be the output of: print(3 * 2 + 1)?",
+                  "3.Which loop is used when you know the number of iterations?",
+                  "4. Which of the following is a valid list in Python?",
+                  "5. What does the len() function return?",
+                  "6. What will be the output? python print(2 ** 3)",
+                  "7.Which loop is used to iterate over a sequence?",
+                  "8.Which data type is *immutable* in Python?",
+                  "9.What will be the output? python :print(bool(0))",
+                  "10.Which of the following is a Python keyword?")
+
+options_python=(("A. int", "B. float","C. str","D. bool"),
+                ("A. 5","B. 6","C. 7","D. 8"),
+                ("A. 5","B. 6","C. 7","D. 8"),
+                ("A. (1,2,3)","B. {1,2,3}","C. [1,2,3]","D. <1,2,3>"),
+                ("A. Adds numbers","B. Length of a string/list","C. Converts to lowercase","D. Finds maximum value"),
+                ("A. 6","B. 8","C. 9","D. 23"),
+                ("A. while","B. do while","C. repeat","D.for"),
+                ("A. List","B. Dictionary","C. Set","D. Tuple"),
+                ("A. True","B. False","C. 0","D. Error"),
+                ("A. print","B. range","C. return","D. input"))
+answers_python=("C","C","B","C","B","B","D","D","B","C")
+
+
+#----------------------------------------HTML----------------------------------------------------------
+questions_html=("1. What does HTML stand for?",
+                "2. Which tag is used to create a hyperlink in HTML?",
+                "3. Which HTML tag is used to insert an image?,"
+                "4. Which tag is used to create a paragraph?",
+                "5. Which attribute specifies the destination of a link?",
+                "6. Which tag is used to create an unordered list?",
+                "7. Which tag is used to create a table row?",
+                "8. Which tag is used for the largest heading?",
+                "9. Which HTML tag is used to define a line break?",
+                "10. Which attribute is used to provide alternative text for an image?")
+options_html=(("A. Hyper Text Markup Language","B. High Text Machine Language","C. Hyper Tool Markup Language","D. Hyperlinks Text Mark Language"),
+              ("A. <link>","B. <a>","C. <href>","D. <url>"),
+              ("A. <image>","B. <img>","C. <pic>","D. <src>"),
+              ("A. <p>","B. <para>","C. <pg>","D. <text>"),
+              ("A. src","B. link","C. href","D. url"),
+              ("A. <ol>","B. <ul>","C. <li>","D. <list>"),
+              ("A. <td>","B. <th>","C. <tr>","D. <table>"),
+              ("A. <h6>","B. <head>","C. <h1>","D. <heading>"),
+              ("A. <lb>","B. <break>","C. <br>","D. <newline>"),
+              ("A. title","B. name","C. alt","D. src"))
+answers_html=("A","B","B","A","C","B","C","C","C","C")
+
+
+#----------------------------------------CSS----------------------------------------------------------
+questions_css=("1. What does CSS stand for?",
+               "2. Which HTML tag is used to apply internal CSS?",
+               "3. Which attribute is used to apply inline CSS?",
+               "4. Which property is used to change text color?",
+               "5. Which CSS property controls the size of text?",
+               "6. Which symbol is used for class selector in CSS?",
+               "7. Which symbol is used for id selector in CSS?",
+               "8. Which property is used to change the background color?",
+               "9. Which CSS property is used to make text bold?",
+               "10. Which property is used to align text horizontally?")
+options_css=(("A. Colorful Style Sheets","B. Cascading Style Sheets","C. Creative Style Sheets","D.Computer Style Sheets"),
+             ("A. <css>","B. <style>","C. <script>","D. <link>"),
+             ("A. class","B. id","C. style","D. css"),
+             ("A. font-color","B. text-color","C. color","D. fgcolor"),
+             ("A. text-size","B. font-style","C. font-size","D. text-style"),
+             ("A. #","B. .","C. *","D. @"),
+             ("A. .","B. *","C.  #","D.@"),
+             ("A. bgcolor","B. background-color","C. color","D. background-style"),
+             ("A. font-style","B. text-weight","C. font-weight","D. bold"),
+             ("A. text-align","B. align-text","C. horizontal-align","D. text-position"))
+answers_css=("B","B","C","C","C","B","C","B","C","A")
+
+
+#----------------------------------------CPP----------------------------------------------------------
+questions_cpp=("1. Which symbol is used to end a statement in C++?",
+               "2. Which of the following is a correct C++ comment?",
+               "3. Which header file is used for input and output in C++?",
+               "4. Which keyword is used to define a constant in C++?",
+               "5. What will be the output of the following code? cpp: cout<<5+3;",
+               "6. Which data type is used to store decimal numbers?",
+               "7. Which operator is used for logical AND?",
+               "8. Which loop is guaranteed to execute at least once?",
+               "9. Which keyword is used to create an object?",
+               "10. Which concept allows using the same function name with different parameters?")
+options_cpp=(("A. :","B. .","C. ;","D. ,"),
+             ("A. # comment","B. // comment","C. /* comment */","D. Both B and C"),
+             ("A. <stdio.h>","B. <conio.h>","C. <iostream>","D. <inputoutput>"),
+             ("A. constant","B. final","C. const","D. define"),
+             ("A. 53","B. 8","C. Error","D. 5+3"),
+             ("A. int","B. char","C. float","D. bool"),
+             ("A. &","B. &&","C. and","D. AND"),
+             ("A. for","B. while","C. do-while","D. foreach"),
+             ("A. object","B. new","C. class","D. create"),
+             ("A. Inheritance","B. Encapsulation","C. Polymorphism","D. Abstraction"))
+answers_cpp=("C","D","C","C","B","C","B","C","B","C")
+
+
+guesses=[]
+score=0
+question_num=0
+
+hitler=(
+        "Just use your brain🧠",
+        "You dumb,just use your brain🧠",
+        "You useless fellow👺,just use your brain🧠",
+        "You dumb,If you get it wrong again then just give up🤬")
+
+print("Hello!! I am HITLER")
+name=input("What is your full name? ").upper()
+print(f"Welcome {name}!")
+print("I will test your coding knowledge🧠")
+print("(HITLER is very cruel in front of him there is no margin of error for you.........So be active while answering his question)")
+a=input("Choose a language in which yo want to get tested:\n"
+        "Python\n"
+        "HTML\n"
+        "CSS\n"
+        "CPP\n").upper()
+
+
+#----------------------------------------PYTHON----------------------------------------------------------
+if a=="PYTHON":
+
+   for question_python in questions_python:
+      print(question_python)
+      for option_python in options_python[question_num]:
+        print(option_python)
+
+      guess = timed_input(f"Choose a correct option (A/B/C/D) — {time_limit}s: ",time_limit).upper()
+
+      if guess is None:
+          print("⏰ Time's up!")
+          print(f"Correct Answer is {answers_python[question_num]}")
+          guesses.append("No Answer")
+
+      else:
+          guesses.append(guess)
+
+      if guess==answers_python[question_num]:
+        print(f"Your guess is:{guess}")
+        print("Correct")
+        score+=1
+      else:
+        print(f"Your guess is:{guess}")
+        print(random.choice(hitler_nag))
+        print(f"Correct Answer is {answers_python[question_num]}")
+      question_num+=1
+
+
+#----------------------------------------HTML----------------------------------------------------------
+elif a=="HTML":
+  for question_html in questions_html:
+    print(question_html)
+    for option_html in options_html[question_num]:
+        print(option_html)
+
+    guess = timed_input(f"Choose a correct option (A/B/C/D) — {time_limit}s: ", time_limit).upper()
+
+    if guess is None:
+        print("⏰ Time's up!")
+        print(f"Correct Answer is {answers_python[question_num]}")
+        guesses.append("No Answer")
+
+    else:
+        guess = guess.upper()
+        guesses.append(guess)
+
+    if guess==answers_html[question_num]:
+        print(f"Your guess is:{guess}")
+        print("Correct")
+        score+=1
+    else:
+        print(f"Your guess is:{guess}")
+        print(random.choice(hitler_nag))
+        print(f"Correct Answer is {answers_python[question_num]}")
+    question_num += 1
+
+
+
+#----------------------------------------CSS----------------------------------------------------------
+elif a=="CSS":
+
+  for question_css in questions_css:
+    print(question_css)
+    for option_css in options_css[question_num]:
+        print(option_css)
+
+    guess = timed_input(f"Choose a correct option (A/B/C/D) — {time_limit}s: ", time_limit).upper()
+
+    if guess is None:
+        print("⏰ Time's up!")
+        print(f"Correct Answer is {answers_python[question_num]}")
+        guesses.append("No Answer")
+
+    else:
+        guess = guess.upper()
+        guesses.append(guess)
+
+    if guess==answers_css[question_num]:
+        print(f"Your guess is:{guess}")
+        print("Correct")
+        score+=1
+    else:
+        print(f"Your guess is:{guess}")
+        print(random.choice(hitler_nag))
+        print(f"Correct Answer is {answers_css[question_num]}")
+    question_num += 1
+
+
+
+#----------------------------------------CPP----------------------------------------------------------
+elif a=="CPP":
+
+  for question_cpp in questions_cpp:
+    print(question_cpp)
+    for option_cpp in options_cpp[question_num]:
+        print(option_cpp)
+
+    guess = timed_input(f"Choose a correct option (A/B/C/D) — {time_limit}s: ", time_limit).upper()
+
+    if guess is None:
+        print("⏰ Time's up!")
+        print(f"Correct Answer is {answers_python[question_num]}")
+        guesses.append("No Answer")
+
+    else:
+        guess = guess.upper()
+        guesses.append(guess)
+
+    if guess==answers_cpp[question_num]:
+        print(f"Your guess is:{guess}")
+        score+=1
+    else:
+        print(f"Your guess is:{guess}")
+        print(random.choice(hitler_nag))
+        print(f"Correct Answer is {answers_cpp[question_num]}")
+    question_num += 1
+
+
+
+else:
+    print("Invalid Input")
+
+
+
+#------------------------------CERTIFICATE-------------------------------------------------
+img = Image.open("certifypp.jpeg")
+draw = ImageDraw.Draw(img)
+font = ImageFont.truetype("arial.ttf", 60)
+
+scores=int(score /10 * 100)
+scoress=str(scores)
+draw.text((560, 500), name, fill="black", font=font)
+draw.text((750, 700), scoress, fill="black", font=font)
+img.save("certificate.png")
