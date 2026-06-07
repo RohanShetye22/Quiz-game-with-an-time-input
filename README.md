@@ -1,5 +1,2 @@
 # Quiz-game-with-an-time-input
-A quiz game which runs on terminal with the timed input and gives a certificate which displays score and name 
-I have used loops,conditional statement,collections and user input
-For the score certificate I have used pil module to import and write text on it 
-And for timed input I have threading 
+Developed a terminal-based Quiz Game in Python that accepts timed user input and generates a personalized score certificate upon completion. The project utilizes loops, conditional statements, collections, and user input handling to manage quiz flow and scoring. Implemented random module to draw the dialogue of enforcer multithreading to enforce time limits on answers and used the PIL (Python Imaging Library) module to dynamically create certificates displaying the participant's name and score.
