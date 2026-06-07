@@ -120,17 +120,17 @@ guesses=[]
 score=0
 question_num=0
 
-hitler=(
+Enforcer=(
         "Just use your brain🧠",
         "You dumb,just use your brain🧠",
         "You useless fellow👺,just use your brain🧠",
         "You dumb,If you get it wrong again then just give up🤬")
 
-print("Hello!! I am HITLER")
+print("Hello!! I am Enforcer")
 name=input("What is your full name? ").upper()
 print(f"Welcome {name}!")
 print("I will test your coding knowledge🧠")
-print("(HITLER is very cruel in front of him there is no margin of error for you.........So be active while answering his question)")
+print("(Enforcer is very cruel in front of him there is no margin of error for you.........So be active while answering his question)")
 a=input("Choose a language in which yo want to get tested:\n"
         "Python\n"
         "HTML\n"
